@@ -1,0 +1,175 @@
+/* Reset basic margins and box-sizing */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    
+}
+
+/* 1. Set the body to behave as a full-height flex column */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Takes up at least 100% of the viewport height */
+    margin: 0;         /* Removes default browser margins */
+}
+
+h3,h2,h1,h4,h5,h6{
+    color: #064F72
+}
+
+/* 2. Tell the footer to push itself all the way to the bottom */
+.footer {
+    margin-top: auto;  /* Magic line that forces the footer to the bottom */
+    width: 100%;
+}
+
+/* Background container for the header */
+.for-nav-background {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    width: 100%;
+    background: #ffffff;
+}
+
+/* Flex container to hold brand name and nav in one line */
+ .row-header {
+    display: flex;
+    justify-content: space-between; /* Pushes brand to left, nav to right */
+    align-items: center; /* Centers items vertically */
+    max-width: 1400px; /* Optional: limits header width on large screens */
+    margin: 0 auto; /* Centers the header container */
+    padding: 15px 20px; /* Vertical and horizontal breathing room */
+    height: 85px;
+
+}
+ .row-footer {
+    display: flex;
+    justify-content: center; /* Pushes brand to left, nav to right */
+    align-items: center; /* Centers items vertically */
+    max-width: 1400px; /* Optional: limits header width on large screens */
+    margin: 0 auto; /* Centers the header container */
+    padding: 15px 20px; /* Vertical and horizontal breathing room */
+    height: 40px;
+
+}
+
+/* Brand styling */
+.cmp-name h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #064F72;
+}
+
+.cmp-name-footer h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #064F72;
+}
+
+/* Navigation Menu */
+.navmenu {
+    display: flex;
+    align-items: center;
+}
+
+/* Flex container for the list items */
+.menu-items {
+    display: flex;
+    list-style: none; /* Removes bullet points */
+    gap: 40px; /* Space between navigation links */
+    margin: 0;
+    padding: 0;
+}
+
+/* Individual navigation link styling */
+.menu-item a {
+    text-decoration: none; /* Removes underline */
+    color: #064F72;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    font-size: 1.2rem;
+}
+
+/* Hover effect */
+.menu-item a:hover {
+    color: #007bff; /* Highlight color on hover */
+}
+
+/* Hide mobile toggle icon by default on desktop */
+.mobile-nav-toggle {
+    display: none;
+}
+
+/* Media query to handle smaller screens */
+@media (max-width: 768px) {
+    /* Optional: Show mobile toggle and hide links on smaller viewports if desired */
+    .mobile-nav-toggle {
+        display: block;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+    
+    /* Example: basic fallback to keep them inline on small screens, 
+       or you can customize this block for a mobile drawer menu */
+    .menu-items {
+        gap: 10px; 
+    }
+}
+
+
+/* Slideshow Container */
+.banner-slideshow {
+    position: relative;
+    width: 100%;
+    height: 600px; /* Adjust this to match your desired banner height */
+    overflow: hidden;
+}
+
+/* Image styling */
+.banner-slideshow .image-size {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image fills the space beautifully without stretching */
+    opacity: 0;
+    animation: fadeSlideshow 15s infinite; /* 12 seconds total loop */
+}
+
+/* Delay each image so they show one after another */
+.banner-slideshow .image-size:nth-child(1) {
+    animation-delay: 0s;
+}
+.banner-slideshow .image-size:nth-child(2) {
+    animation-delay: 5s; /* Starts after 4 seconds */
+}
+.banner-slideshow .image-size:nth-child(3) {
+    animation-delay: 10s; /* Starts after 8 seconds */
+}
+
+/* Keyframes for smooth fade in/out */
+@keyframes fadeSlideshow {
+    0% { opacity: 0; }
+    8% { opacity: 1; }  /* Fade in */
+    33% { opacity: 1; } /* Stay visible */
+    41% { opacity: 0; } /* Fade out */
+    100% { opacity: 0; }
+}
+
+.admin-creations{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.creation-tools{
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid beige;
+    box-shadow:
+    inset 0 -3em 3em rgba(183, 184, 183, 0.3),
+    0 0 0 2px white,
+    0.3em 0.3em 1em rgba(133, 132, 132, 0.6);
+}

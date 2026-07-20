@@ -1,0 +1,111 @@
+{% load static %}
+
+{% include "base/header.html" %}
+    <link rel="stylesheet" href="{% static 'main.css'%}">
+{% block content %}
+
+<div class="admin-creations">
+    <div class="creation-tools col-md-2">
+
+                {% if success %}
+                    <p class = "text-success">{{success}}</p>
+                 {% endif %}
+
+                  {% for filed in countryform %}
+                     {% if filed.errors %}
+                        <span class = "text-danger">{{filed.label}} :</span>
+                        {% for error in filed.errors%}
+                            <span class = "text-danger">{{error}}</span>
+                        {% endfor %}
+                    {% endif %}
+                {% endfor %}
+                
+
+
+        <form action="" method="post">
+            <h3>Enter New Country</h3>
+            {% csrf_token %}
+            <label for="">Enter The Country</label> <br>
+            <input type="text" placeholder="Country Name" name="Country"><br><br>
+            <button type="submit" name="savecountry">Create Country</button>
+        </form>
+    </div>
+
+    <div class="creation-tools col-md-2">
+
+        {% if successforweather %}
+            <p>{{successforweather}}</p>
+        {% endif %}
+
+        <form action="" method="post">
+            <h3>New Weather</h3>
+            {% csrf_token %}
+            <label for="">Enter the Season </label><br>
+                <input type="text" name="Weather" id=""><br><br>
+                <button name="saveseason" type="submit"> Create Season</button>
+        </form>
+    </div>
+
+
+    <div  class="creation-tools col-md-2">
+        <form action="" method="post" enctype="multipart/form-data">
+
+            <p>{{destinationcreated}}</p>
+
+            {% for field in destinationform %}
+                 {% if filed.errors %}
+                        <span class = "text-danger">{{filed.label}} :</span>
+                        {% for error in filed.errors%}
+                            <span class = "text-danger">{{error}}</span>
+                        {% endfor %}
+                    {% endif %}
+                {% endfor %}
+
+
+            <h3> New Destination</h3>
+            {% csrf_token %}
+            <label for="Country">Select Country</label><br>
+
+                <Select name="country">
+                    <option value="">Select Country</option>
+                    {% for country in countries %}
+                        <option value="{{country.id}}"> {{country.Country}}</option>
+                    {% endfor %}
+                </Select><br><br>
+
+            <label for="State">State </label><br>
+                <input type="text"><br><br>
+            <label for="">Season</label><br>
+
+                <select name="climate" id="">
+                    <option value="">Select Season</option>
+                    {% for season in seasons %}
+                        <option value="{{season.id}}">{{season.Weather}}</option>
+                    {% endfor %}
+                </select><br><br>
+            <label for="">Enter City</label><br>
+                <input type="text" name="city"><br><br>
+            <label for="">Cost Per Person</label><br>
+                <input type="number" name="cost"><br><br>
+            <label for="">No Of Days</label><br>
+                <input type="number" name="days"><br><br>
+
+            <button type="submit" name="savedestination">Save Destination</button>
+
+            <div>
+                {% for destination in destinations %}
+                <p>{{destination.state}}</p><br>
+                <p>{{destination.city}}</p><br>
+                <p>{{destination.cost}}</p><br>
+                <p>{{destination.days}}</p><br>
+                <p>{{destination.Weathers.weather}}</p><br>
+
+            {% endfor %}
+            </div>
+            
+        </form>
+    </div>
+</div>
+{% endblock  %}
+
+{% include 'base/footer.html'%}
