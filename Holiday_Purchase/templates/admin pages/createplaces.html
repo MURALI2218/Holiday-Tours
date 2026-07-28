@@ -28,7 +28,13 @@
             <label for="">Enter The Country</label> <br>
             <input type="text" placeholder="Country Name" name="Country"><br><br>
             <button type="submit" name="savecountry">Create Country</button>
-        </form>
+        </form><br><br>
+
+        {% for i in countries %}
+        <p>
+            {{i.Country}}
+        </p>
+        {% endfor %}
     </div>
 
     <div class="creation-tools col-md-2">
@@ -43,16 +49,18 @@
             <label for="">Enter the Season </label><br>
                 <input type="text" name="Weather" id=""><br><br>
                 <button name="saveseason" type="submit"> Create Season</button>
-        </form>
+        </form><br><br>
+
+        {% for s in seasons %}
+            <p>{{s.Weather}}</p>
+        {% endfor %}
     </div>
 
-
     <div  class="creation-tools col-md-2">
-        <form action="" method="post" enctype="multipart/form-data">
 
-            <p>{{destinationcreated}}</p>
+        <p class="text-success">{{destinationcreated}}</p>
 
-            {% for field in destinationform %}
+            {% for filed in formd %}
                  {% if filed.errors %}
                         <span class = "text-danger">{{filed.label}} :</span>
                         {% for error in filed.errors%}
@@ -61,30 +69,34 @@
                     {% endif %}
                 {% endfor %}
 
+         <h3> New Destination</h3>
 
-            <h3> New Destination</h3>
+        <form action="" method="post" enctype="multipart/form-data">
             {% csrf_token %}
-            <label for="Country">Select Country</label><br>
-
+            <label >Select Country</label><br>
+               
                 <Select name="country">
                     <option value="">Select Country</option>
-                    {% for country in countries %}
-                        <option value="{{country.id}}"> {{country.Country}}</option>
+                    {% for c in countries %}
+                        <option value="{{c.id}}"> {{c.Country}}</option>
                     {% endfor %}
                 </Select><br><br>
 
             <label for="State">State </label><br>
-                <input type="text"><br><br>
+                <input type="text" name="state"><br><br>
+
             <label for="">Season</label><br>
 
-                <select name="climate" id="">
+                <select name="weather" id="">   
                     <option value="">Select Season</option>
-                    {% for season in seasons %}
-                        <option value="{{season.id}}">{{season.Weather}}</option>
+                    {% for s in seasons %}
+                        <option value="{{s.id}}">{{s.Weather}}</option>
                     {% endfor %}
                 </select><br><br>
             <label for="">Enter City</label><br>
                 <input type="text" name="city"><br><br>
+            <label for="">Upload Image</label>
+                <input type="file" name="placeimage" id=""> <br><br>   
             <label for="">Cost Per Person</label><br>
                 <input type="number" name="cost"><br><br>
             <label for="">No Of Days</label><br>
@@ -92,18 +104,8 @@
 
             <button type="submit" name="savedestination">Save Destination</button>
 
-            <div>
-                {% for destination in destinations %}
-                <p>{{destination.state}}</p><br>
-                <p>{{destination.city}}</p><br>
-                <p>{{destination.cost}}</p><br>
-                <p>{{destination.days}}</p><br>
-                <p>{{destination.Weathers.weather}}</p><br>
-
-            {% endfor %}
-            </div>
-            
         </form>
+         
     </div>
 </div>
 {% endblock  %}

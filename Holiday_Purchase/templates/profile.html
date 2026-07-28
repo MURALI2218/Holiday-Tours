@@ -1,5 +1,104 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block content %}
+    <link rel="stylesheet" href="{% static 'main.css'%}">
+   
+<body>
 
+  <div class="profile-card">
+    
+    <!-- Header: Photo + Edit Button -->
+    
+    <div class="profile-header">
+      <div class="profile-details">
+      <div class="detail-group">
+      <img style = "height:150px;width:150px" src="/media/{{userdetail.profile_pic}}" alt="Profile Picture" class="profile-photo"><br>
+
+     <details class="edit-name-dropdown">
+        <summary class="edit-link">Upload Image</summary><br>
+
+        <form action="{% url 'Holiday_Purchase:upload_profile' %}" method="post" enctype="multipart/form-data" >
+          {% csrf_token %}
+          <input type="file" name="profile_pic" id=""><br><br> 
+          <button class="btn btn-success"  type="submit">Upload Picture</button>
+        </form>
+    </div>
+    </div>
+
+    <!-- User Information --> 
+    <div class="profile-details">
+    <div class="detail-group">
+        <span class="detail-label">Full Name</span> 
+        <p class="detail-value">{{ userdetail.name }}</p>
+
+        <!-- Collapsible Edit Name Section -->
+        <details class="edit-name-dropdown">
+            <summary class="edit-link">Edit Name</summary>
+            
+            <form method="POST" action="{% url 'Holiday_Purchase:update_name' %}" class="update-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        name="new_name" 
+                        value="{{ userdetail.name }}" 
+                        required 
+                        placeholder="Enter new name"
+                    />
+                    <button type="submit">Save</button>
+                </div>
+            </form>
+        </details>
+    </div> 
+</div>
+
+      <hr class="divider">
+    <div class="profile-details">
+      <div class="detail-group">
+        <span class="detail-label">Email Address</span>
+        <p class="detail-value">{{userdetail.email_id}}</p>
+       <!-- Collapsible Edit Name Section -->
+        <details class="edit-name-dropdown">
+            <summary class="edit-link">update Email</summary>
+            
+            <form method="POST" action="{% url 'Holiday_Purchase:update_email' %}" class="update-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        name="new_email" 
+                        value="{{ userdetail.email_id }}" 
+                        required 
+                        placeholder="Enter new email"
+                    />
+                    <button type="submit">Save email</button>
+                </div>
+            </form>
+        </details>
+      </div>
+    </div>
+
+      <hr class="divider">
+    <div class="profile-details">
+      <div class="detail-group">
+        <span class="detail-label">Phone Number</span>
+        <p class="detail-value">{{userdetail.mobilenumber}}</p>
+        <a href="">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+      <div class="detail-group">
+        <span class="detail-label">Password</span>
+        <a href="" class="detail-value">Change Password</a>
+       
+      </div>
+    </div>
+  </div>
+
+</body>
 {% endblock %}

@@ -15,8 +15,6 @@
   <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css'%}"  rel="stylesheet">
    
    <link href="{% static 'vendor/aos/aos.css'%}" rel="stylesheet">
-
-   
     
 
 <header>
@@ -29,11 +27,36 @@
             <nav id="navmenu" class="navmenu">
                 <ul class="menu-items" >
                     <li class="menu-item"><a href="{%url 'Holiday_Purchase:home'%}">Home</a></li>
-                    <li class="menu-item"><a href="{% url 'Holiday_Purchase:favorite' %}">favorite</a></li>
-                    <li class="menu-item"><a href="{% url 'Holiday_Purchase:countries' %}">Countries</a></li>
-                    <li class="menu-item"><a href="{% url 'Holiday_Purchase:mycart' %}">Top Rated Places</a></li>
-                    <li class="menu-item"><a href="{% url 'Holiday_Purchase:login' %}">Login</a></li>
-                    <li  class="menu-item"><a href="{% url 'Holiday_Purchase:profile' %}">Profile</a></li>
+
+                      {% if request.session.user_role == 'Admin' %}
+                    
+                    <li class="menu-item"><a href="{% url 'Holiday_Purchase:createplaces'%}"><i class="bi bi-plus-circle"></i>  Create Destination</a></li>
+                    <li class="menu-item"><a href="{% url 'Holiday_Purchase:bookings'%}"><i class="bi bi-journals"></i></i> User bookings</a></li>
+                    <li class="menu-item"><a href="{% url 'Holiday_Purchase:users'%}"><i class="bi bi-people"></i> All User Details</a></li>
+                    {% endif %}
+                       
+                    {% if request.session.user_role != 'Admin' %}
+                    <li class="menu-item"><a href="{% url 'Holiday_Purchase:favorite' %}"> <i class="bi bi-heart">  </i>favorite</a></li>
+                    <li class="menu-item"><a href="{% url 'Holiday_Purchase:countries' %}"><i class="bi bi-airplane-engines">  </i>Countries</a></li>
+                    <li class="menu-item"><a href="{% url 'Holiday_Purchase:mycart' %}"><i class="bi bi-list-stars"></i>  Top Rated Places</a></li>
+                    {% endif %}
+
+                    {% if userdetail %}
+                        
+                        <li  class="menu-item"><a href="{% url 'Holiday_Purchase:profile' %}">
+                            <img style="height: 30px;width:30px" src="{% static 'images/homepageimages/No_image_available.svg.webp' %}" alt="">
+                            {{userdetail.name}}</a></li>
+
+                        <li class="menu-item"><a href="{% url 'Holiday_Purchase:logout'%}"><i class="bi bi-box-arrow-right" style="    color: red;
+                        font-size: 24px;"></i></a></li>
+                        
+                    {% else %}
+                        <li  class="menu-item"><a href="{% url 'Holiday_Purchase:profile' %}">  
+                             <i class="bi bi-person-circle"></i>    Profile</a></li>
+                             <li class="menu-item"><a href="{% url 'Holiday_Purchase:login' %}"> <i class="bi bi-box-arrow-in-right"></i>Login/Signup</a></li>
+                    {% endif %}
+
+                     
                 </ul>
             </nav> 
         </div>

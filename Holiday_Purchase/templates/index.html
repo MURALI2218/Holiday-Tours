@@ -9,5 +9,70 @@
     <img class="image-size" src='{% static "images/homepageimages/wedding-banner.jpg"%}' alt="">
 </div>
 
+    <div>
+        <div class="exp-place">
+            <h2 >Explore Places</h2>
+        </div>
+        <div class="destinations-container">
+            
+            {% for destination in destinations %}
+                <div class="destination-card">
+
+                <div class="image-section">
+                    <img src="/media/{{ destination.placeimage }}" alt="{{ destination.city }}">
+                    <div class="top-text">
+                        {{ destination.country.Country }}
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <span class="duration">
+                        {{ destination.days }} DAYS
+                    </span>
+
+                    <h2>{{ destination.city }}</h2>
+                    <h3>{{ destination.state }}</h3>
+
+                    <div class="details">
+                        <p>₹ {{ destination.cost }} / Person</p>
+                        <p>{{ destination.weather.Weather }}</p>
+                    </div>
+                </div>
+
+                <div class="bottom-strip">
+                    BOOK NOW • LIMITED SEATS
+                </div>
+
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+<h3>Filter By Countires</h3>
+    <div class="countries-container">
+        
+        <div class="country-container">
+            {% for i in countries %}
+             <div class="country-card">
+                  <p>{{i.Country}}</p>
+             </div>
+      
+            {% endfor %}
+        </div>
+    </div>
+
+     <div class="countries-container">
+        <h3>Filter By Weather</h3>
+       
+        <div class="country-container">
+             {% for s in seasons %}
+        <a href="{% url 'Holiday_Purchase:filterbyclimate' s.id s.Weather %}">
+             <div class="country-card">
+                  <p>{{s.Weather}}</p>
+             </div>   
+        </a>
+        {% endfor %}
+        </div>
+        
+    </div>
 
 {% endblock %}  

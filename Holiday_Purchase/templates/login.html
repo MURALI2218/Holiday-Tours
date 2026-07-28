@@ -2,4 +2,53 @@
 {% load static %}
 {% block content %}
 
+<div class="signup-card-vibrant">
+    <div class="card-header">
+        <h3>LogIn to continue</h3>
+      
+    </div>
+     <p class="text-danger">{{ formlg.non_field_errors }}</p>
+    {% for filed in formlg %}
+        {% if filed.errors %}
+            <span class = "text-danger">{{filed.label}} :</span>
+            {% for error in filed.errors%}
+                <span class = "text-danger">{{error}}</span>
+            {% endfor %}
+        {% endif %}
+    {% endfor %}
+    
+    <form action="" method="post" class="signup-form">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="username">Email ID</label>
+
+            <div class="input-wrapper">
+                <input type="text" id="username" name="email_id" placeholder="johndoe@mail.com" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+            </div>
+
+           
+        </div>
+
+        <button type="submit" name="loginuser" class="btn btn-success mt-2">
+           LogIn
+        </button>
+        <div>
+            <a  href="{% url 'Holiday_Purchase:signup' %}">signup</a> /
+            <a  href="{% url 'Holiday_Purchase:resetpassword' %}">ForgotPassword</a>
+        </div>
+    </form>
+</div>
+
+
 {% endblock %}
+{% include 'base/footer.html'%}

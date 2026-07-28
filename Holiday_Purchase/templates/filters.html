@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+        <div class="exp-place">
+            
+            <h2 >Explore {{climate}} places</h2>
+        </div>
+       
+ 
+        <div class="destinations-container">
+             {% for destination in places %}
+                <div class="destination-card">
+
+                <div class="image-section">
+                    <img src="/media/{{ destination.placeimage }}" alt="{{ destination.city }}">
+                    <div class="top-text">
+                        {{ destination.country.Country }}
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <span class="duration">
+                        {{ destination.days }} DAYS
+                    </span>
+
+                    <h2>{{ destination.city }}</h2>
+                    <h3>{{ destination.state }}</h3>
+
+                    <div class="details">
+                        <p>₹ {{ destination.cost }} / Person</p>
+                        <p>{{ destination.weather.Weather }}</p>
+                    </div>
+                </div>
+
+                <div class="bottom-strip">
+                    BOOK NOW • LIMITED SEATS
+                </div>
+
+                </div>
+           
+           {% endfor %}
+        </div>
+       
+         
+    
+{% endblock %}  
