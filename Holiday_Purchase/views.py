@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
-from .models import Destinations, Weathers, Countries,APPUsers
-from .forms import AppusersForm, Loginform
+from .models import Destinations, Weathers, Countries,APPUsers, Bookings
+from .forms import AppusersForm, Loginform, BookingsForm
 
 from django.contrib.auth.models import auth
 
@@ -170,3 +170,30 @@ def upload_profile(request):
         return redirect('Holiday_Purchase:profile')
 
     return redirect('Holiday_Purchase:profile')
+
+    
+def bookdestination(request, id):
+    
+    user_id = request.session.get('user_id')
+    
+    if not user_id:
+        return redirect('Holiday_Purchase:login')
+    destinationid =id
+    if request.method == 'POST':
+        if 'bookdestination' in request.POST:
+            formub = BookingsForm(request.POST)
+            if formub.is_valid():
+                formub.save()
+
+                return redirect('Holiday_Purchase:home')
+
+            else:
+                desti = Destinations.objects.get(id = destinationid)
+                return render(request,'booking.html', {'form':formub, 'desti':desti})
+    
+    desti = Destinations.objects.get(id = destinationid)
+    if desti:
+        return render(request,'booking.html', {'desti':desti})
+
+    else:
+       return redirect('Holiday_Purchase:home')

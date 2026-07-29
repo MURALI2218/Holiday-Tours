@@ -1,16 +1,30 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from .forms import Countriesform,Weathersform, Destinationform
-from .models import Countries, Weathers, Destinations
+from .models import Countries, Weathers, Destinations, APPUsers, Bookings
 from .decorators import admin_required
 
 
 @admin_required
 def bookings(request):
-    return render(request, 'admin pages/bookings.html')
+    user_id = request.session.get('user_id')
+    if user_id:
+        userdetail = APPUsers.objects.get(id=user_id)
+    
+    else:
+        userdetail = None
+    usersbookings = Bookings.objects.all()
+    
+    return render(request, 'admin pages/bookings.html', {'usersbookings':usersbookings,'userdetail':userdetail})
 
 @admin_required
 def createplaces(request):
+    user_id = request.session.get('user_id')
+    if user_id:
+        userdetail = APPUsers.objects.get(id=user_id)
+    
+    else:
+        userdetail = None
     countries = Countries.objects.all()
     weathers = Weathers.objects.all()
     destinatoin = Destinations.objects.all()
@@ -53,8 +67,16 @@ def createplaces(request):
                 return render(request, 'admin pages/createplaces.html', {'formd' : form})
 
 
-    return render(request, 'admin pages/createplaces.html', {'countries' : countries, 'seasons' : weathers, 'destinations':destinatoin })
+    return render(request, 'admin pages/createplaces.html', {'countries' : countries, 'seasons' : weathers, 'destinations':destinatoin, 'userdetail':userdetail })
 
 @admin_required
 def users(request):
-    return render(request, 'admin pages/users.html')   
+
+    user_id = request.session.get('user_id')
+    if user_id:
+        userdetail = APPUsers.objects.get(id=user_id)
+    
+    else:
+        userdetail = None
+    users = APPUsers.objects.filter(role = 'User')
+    return render(request, 'admin pages/users.html', {'users':users, 'userdetail':userdetail})   

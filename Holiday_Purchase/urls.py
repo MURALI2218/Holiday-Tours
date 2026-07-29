@@ -14,9 +14,10 @@ urlpatterns = [
     path("profile", views.profile, name='profile'),
     path('filter-by-cilmate/<int:id>/<str:weather>', views.filterbyclimate, name='filterbyclimate'),
     path('resetpassword', views.resetpassword, name= 'resetpassword'),
-    path('profile/update-name/', views.update_name, name='update_name'),
-    path('profile/update-email/', views.update_email, name='update_email'),
+    path('profile/update-name', views.update_name, name='update_name'),
+    path('profile/update-email', views.update_email, name='update_email'),
     path('profile/upload-profile', views.upload_profile, name = 'upload_profile'),
+    path('booking/destination/<int:id>', views.bookdestination, name ="bookdestination"),
 
     # ADMIN PAGES
         path("userbookings", adminviews.bookings, name='bookings'),

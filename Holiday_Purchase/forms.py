@@ -1,9 +1,9 @@
 from django  import forms
 
-from .models import Countries, Weathers, Destinations,APPUsers
+from .models import Countries, Weathers, Destinations,APPUsers, Bookings
 from django.contrib.auth.hashers import make_password,check_password
 
-
+from datetime import date
 class Countriesform(forms.ModelForm):
 
     class Meta:
@@ -94,3 +94,18 @@ class Loginform(forms.Form):
 
 
 
+class BookingsForm(forms.ModelForm):
+
+    class Meta:
+        model = Bookings
+        fields = '__all__'
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        planned_date = cleaned_data.get('planned_date')
+
+        if planned_date and planned_date  < date.today():
+            raise forms.ValidationError("Please Select Future Dates")
+
+        return cleaned_data

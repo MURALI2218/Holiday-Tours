@@ -40,14 +40,17 @@
                 </div>
 
                 <div class="bottom-strip">
-                    BOOK NOW • LIMITED SEATS
+                    <a style="text-decoration: none;color:white;" href="{% url 'Holiday_Purchase:bookdestination' destination.id %}"> BOOK NOW • LIMITED SEATS</a>
+                   
                 </div>
 
                 </div>
             {% endfor %}
         </div>
+    </div><br><br>
+    <div class="exp-place">
+        <h2 >Available Countries</h2>
     </div>
-<h3>Filter By Countires</h3>
     <div class="countries-container">
         
         <div class="country-container">

@@ -33,12 +33,14 @@
                     <li class="menu-item"><a href="{% url 'Holiday_Purchase:createplaces'%}"><i class="bi bi-plus-circle"></i>  Create Destination</a></li>
                     <li class="menu-item"><a href="{% url 'Holiday_Purchase:bookings'%}"><i class="bi bi-journals"></i></i> User bookings</a></li>
                     <li class="menu-item"><a href="{% url 'Holiday_Purchase:users'%}"><i class="bi bi-people"></i> All User Details</a></li>
+                          
                     {% endif %}
                        
                     {% if request.session.user_role != 'Admin' %}
                     <li class="menu-item"><a href="{% url 'Holiday_Purchase:favorite' %}"> <i class="bi bi-heart">  </i>favorite</a></li>
                     <li class="menu-item"><a href="{% url 'Holiday_Purchase:countries' %}"><i class="bi bi-airplane-engines">  </i>Countries</a></li>
                     <li class="menu-item"><a href="{% url 'Holiday_Purchase:mycart' %}"><i class="bi bi-list-stars"></i>  Top Rated Places</a></li>
+                    
                     {% endif %}
 
                     {% if userdetail %}
@@ -47,13 +49,12 @@
                             <img style="height: 30px;width:30px" src="{% static 'images/homepageimages/No_image_available.svg.webp' %}" alt="">
                             {{userdetail.name}}</a></li>
 
-                        <li class="menu-item"><a href="{% url 'Holiday_Purchase:logout'%}"><i class="bi bi-box-arrow-right" style="    color: red;
-                        font-size: 24px;"></i></a></li>
+                        <li class="menu-item"><a href="{% url 'Holiday_Purchase:logout'%}"><i class="bi bi-box-arrow-right" style="color: red;font-size: 24px;"></i></a></li>
                         
                     {% else %}
                         <li  class="menu-item"><a href="{% url 'Holiday_Purchase:profile' %}">  
                              <i class="bi bi-person-circle"></i>    Profile</a></li>
-                             <li class="menu-item"><a href="{% url 'Holiday_Purchase:login' %}"> <i class="bi bi-box-arrow-in-right"></i>Login/Signup</a></li>
+                             <li class="menu-item"><a href="{% url 'Holiday_Purchase:login' %}"> <i class="bi bi-box-arrow-in-right"></i> Login/Signup</a></li>
                     {% endif %}
 
                      

@@ -3,8 +3,13 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family:Georgia, 'Times New Roman', Times, serif;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-weight: 400;   
+    color: #0f121b;
     
+}
+i{
+    color: white;
 }
 
 /* 1. Set the body to behave as a full-height flex column */
@@ -29,7 +34,7 @@ h3,h2,h1,h4,h5,h6{
 .for-nav-background {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
     width: 100%;
-    background: #ffffff;
+    background: #064F72;
 }
 
 /* Flex container to hold brand name and nav in one line */
@@ -58,7 +63,7 @@ h3,h2,h1,h4,h5,h6{
 .cmp-name h1 {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #064F72;
+    color: #fcfcfc;
         min-width: 350px;
 
 }
@@ -66,7 +71,7 @@ h3,h2,h1,h4,h5,h6{
 .cmp-name-footer h3 {
     font-size: 1rem;
     font-weight: 700;
-    color: #064F72;
+    color: #f1f2f3;
 }
 
 /* Navigation Menu */
@@ -88,10 +93,10 @@ h3,h2,h1,h4,h5,h6{
 /* Individual navigation link styling */
 .menu-item a {
     text-decoration: none; /* Removes underline */
-    color: #064F72;
+    color: #f9fafb !important;
     font-weight: 500;
     transition: color 0.3s ease;
-    font-size: 1.2rem;
+    font-size: 1rem;
 }
 
 /* Hover effect */
@@ -344,7 +349,7 @@ h3,h2,h1,h4,h5,h6{
 
 /* Section headings */
 .countries-container h3 {
-    font-family: 'Segoe UI', sans-serif;
+   
     font-size: 20px;
     font-weight: 600;
     margin-bottom: 15px;
@@ -386,7 +391,7 @@ h3,h2,h1,h4,h5,h6{
     margin: 0;
     font-size: 16px;
     font-weight: 500;
-    font-family: 'Segoe UI', sans-serif;
+  
 }
 
 /* Profile Card Container */
@@ -397,7 +402,7 @@ h3,h2,h1,h4,h5,h6{
     border-radius: 12px;
     box-shadow: 0 6px 14px rgba(0,0,0,0.1);
     overflow: hidden;
-    font-family: 'Segoe UI', sans-serif;
+  
 }
 
 /* Header Section */
@@ -458,7 +463,7 @@ h3,h2,h1,h4,h5,h6{
     color: #198754;
     margin: 0;
     font-weight: bolder;
-    font-family: sans-serif;
+  
 
 }
 
@@ -503,3 +508,130 @@ h3,h2,h1,h4,h5,h6{
     border-radius: 3px;
     cursor: pointer;
 }
+
+.details-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Destination Header Details */
+    .destination-header {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .destination-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 8px;
+    }
+
+    .destination-badges {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+    }
+
+    .badge-item {
+        background-color: #f1f5f9;
+        color: #334155;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    /* Hero Image */
+    .destination-image-container {
+        width: 100%;
+        max-height: 420px;
+        overflow: hidden;
+        border-radius: 12px;
+        margin-bottom: 35px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .destination-image-container img {
+        
+        object-fit: cover;
+        display: block;
+    }
+
+    /* Centered Booking Form Card */
+    .booking-card {
+        max-width: 550px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e2e8f0;
+    }
+
+    .booking-card h2 {
+        text-align: center;
+        font-size: 1.5rem;
+        color: #1e293b;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #475569;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 1rem;
+        box-sizing: border-box;
+        transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .btn-submit {
+        width: 100%;
+        background-color: #2563eb;
+        color: #ffffff;
+        padding: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+        background-color: #1d4ed8;
+    }
+
+    .error-alert {
+        background-color: #fef2f2;
+        border: 1px solid #fca5a5;
+        color: #dc2626;
+        padding: 10px 14px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }

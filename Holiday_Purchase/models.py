@@ -34,3 +34,12 @@ class APPUsers(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Bookings(models.Model):
+    name = models.CharField(max_length=50, null=False)
+    destination = models.ForeignKey(Destinations,on_delete=models.CASCADE)
+    email_id = models.EmailField(null=False)
+    phonenumber = models.BigIntegerField(null=False)
+    planned_date = models.DateField(null =False)
+    noofpeople = models.IntegerField(null=True)
