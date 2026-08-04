@@ -49,6 +49,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'Holiday_Purchase',
+    'apiforholidaytours',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [

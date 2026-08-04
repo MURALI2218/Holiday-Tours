@@ -22,5 +22,9 @@ from django.conf import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',include('Holiday_Purchase.urls'))
+    path('',include('Holiday_Purchase.urls')),
+
+    # API URLS
+
+    path('api/v1/',include('apiforholidaytours.urls'))
 ] + static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)

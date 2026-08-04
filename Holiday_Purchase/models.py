@@ -37,9 +37,10 @@ class APPUsers(models.Model):
 
 
 class Bookings(models.Model):
-    name = models.CharField(max_length=50, null=False)
+    userdetail = models.ForeignKey(APPUsers,on_delete=models.CASCADE)
     destination = models.ForeignKey(Destinations,on_delete=models.CASCADE)
-    email_id = models.EmailField(null=False)
-    phonenumber = models.BigIntegerField(null=False)
     planned_date = models.DateField(null =False)
     noofpeople = models.IntegerField(null=True)
+
+    def __str__(self):
+        return f"{self.userdetail.name} - {self.destination.city} "

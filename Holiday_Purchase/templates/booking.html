@@ -41,17 +41,17 @@
 
             <div class="form-group">
                 <label for="id_name">Name</label>
-                <input type="text" name="name" id="id_name" class="form-control"  placeholder="Enter your full name">
+                <input type="text" name="name" id="id_name" class="form-control"  placeholder="Enter your full name" value={{userdetail.name}}>
             </div>
 
             <div class="form-group">
                 <label for="id_email">Email</label>
-                <input type="email" name="email_id" id="id_email" class="form-control"  placeholder="name@example.com">
+                <input type="email" name="email_id" id="id_email" class="form-control"  placeholder="name@example.com" value={{userdetail.email_id}}>
             </div>
 
             <div class="form-group">
                 <label for="id_phone">Contact Number</label>
-                <input type="number" name="phonenumber" id="id_phone" class="form-control"  placeholder="Enter contact number">
+                <input type="number" name="phonenumber" id="id_phone" class="form-control"  placeholder="Enter contact number" value={{userdetail.mobilenumber}}>
             </div>
 
             <div class="form-group">
@@ -66,6 +66,11 @@
             <div class="form-group" >
                 <label for="id_people">Destination ID</label>
                 <input type="number" name="destination" id="id_people" class="form-control"   value ="{{desti.id}}" >
+            </div>
+
+            <div class="form-group" >
+                <label for="id_people">User ID</label>
+                <input type="number" name="userdetail" id="id_people" class="form-control"   value ="{{userdetail.id}}" >
             </div>
             <input type="submit" name="bookdestination" value="Confirm Booking" class="btn-submit">
         </form>

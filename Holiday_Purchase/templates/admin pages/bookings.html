@@ -11,7 +11,7 @@
     font-size: 0.95rem;
    
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    border-radius: 8px;
+    border-radius: 8px; 
     overflow: hidden;
   }
 
@@ -62,15 +62,15 @@
     {% for user in usersbookings %}
     <tr>
       <td>{{ user.id }}</td> <!-- Tip: Use loop.index for sequential row numbers -->
-      <td>{{ user.name }}</td>
+      <td>{{ user.userdetail.name }}</td>
 
        <td>{{ user.destination.country.id }}</td>
       <td>{{ user.destination.country.Country }}</td>
        <td>{{ user.destination.state }}</td>
       <td>{{ user.destination.city }}</td>
         
-      <td>{{ user.email_id }}</td>
-      <td>{{ user.phonenumber }}</td>
+      <td>{{ user.userdetail.email_id }}</td>
+      <td>{{ user.userdetail.mobilenumber }}</td>
 
       <td>{{ user.planned_date }}</td>
       <td>{{ user.noofpeople }}</td>

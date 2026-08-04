@@ -46,7 +46,7 @@
                     {% if userdetail %}
                         
                         <li  class="menu-item"><a href="{% url 'Holiday_Purchase:profile' %}">
-                            <img style="height: 30px;width:30px" src="{% static 'images/homepageimages/No_image_available.svg.webp' %}" alt="">
+                            <img style="height: 30px;width:30px; border-radius:50%" src="/media/{{userdetail.profile_pic}}" alt="">
                             {{userdetail.name}}</a></li>
 
                         <li class="menu-item"><a href="{% url 'Holiday_Purchase:logout'%}"><i class="bi bi-box-arrow-right" style="color: red;font-size: 24px;"></i></a></li>
