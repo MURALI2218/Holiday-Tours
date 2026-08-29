@@ -18,7 +18,7 @@ urlpatterns = [
     path('profile/update-email', views.update_email, name='update_email'),
     path('profile/upload-profile', views.upload_profile, name = 'upload_profile'),
     path('booking/destination/<int:id>', views.bookdestination, name ="bookdestination"),
-
+    path('topratedplaces', views.topratedplaces, name= 'topratedplaces'),
     # ADMIN PAGES
         path("userbookings", adminviews.bookings, name='bookings'),
         path('createplaces', adminviews.createplaces, name = 'createplaces'),

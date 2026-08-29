@@ -39,7 +39,7 @@
                     {% if request.session.user_role != 'Admin' %}
                     <li class="menu-item"><a href="{% url 'Holiday_Purchase:favorite' %}"> <i class="bi bi-heart">  </i>favorite</a></li>
                     <li class="menu-item"><a href="{% url 'Holiday_Purchase:countries' %}"><i class="bi bi-airplane-engines">  </i>Countries</a></li>
-                    <li class="menu-item"><a href="{% url 'Holiday_Purchase:mycart' %}"><i class="bi bi-list-stars"></i>  Top Rated Places</a></li>
+                    <li class="menu-item"><a href="{% url 'Holiday_Purchase:topratedplaces' %}"><i class="bi bi-list-stars"></i>  Top Rated Places</a></li>
                     
                     {% endif %}
 

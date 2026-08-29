@@ -338,61 +338,7 @@ h3,h2,h1,h4,h5,h6{
 }
 
 /* General container styling */
-.countries-container {
-    margin: 20px auto;
-    padding: 15px;
-    max-width: 900px;
-    background: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
 
-/* Section headings */
-.countries-container h3 {
-   
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 15px;
-    color: #333;
-    text-align: center;
-}
-
-/* Flex layout for cards */
-.country-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    justify-content: center;
-}
-
-/* Individual card styling */
-.country-card {
-    background: #ffffff;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 12px 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    min-width: 120px;
-}
-
-/* Hover effect */
-.country-card:hover {
-    background: #0078d7;
-    color: #fff;
-    border-color: #0078d7;
-    transform: translateY(-3px);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-}
-
-/* Text inside cards */
-.country-card p {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 500;
-  
-}
 
 /* Profile Card Container */
 .profile-card {
@@ -635,3 +581,45 @@ h3,h2,h1,h4,h5,h6{
         margin-bottom: 20px;
         font-size: 0.9rem;
     }
+
+    /* Container for the overall section */
+.countries-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Flex layout for the list of countries */
+.country-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Styling for individual country cards */
+.country-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+/* Card hover effect */
+.country-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-color: #cbd5e1;
+}
+
+/* Text styling inside the card */
+.country-card p {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #1e293b;
+}

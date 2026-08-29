@@ -28,7 +28,11 @@ def favorite(request):
     return render(request,'favorite.html')
 
 def countries(request):
-    return render(request, 'countries.html')
+    countries = Countries.objects.all() 
+    return render(request, 'countries.html', {'countries' : countries})
+
+def topratedplaces(request):
+    return render(request, 'topratedplaces.html')
 
 def login(request):
     if request.method == 'POST':

@@ -1,5 +1,15 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block content %}
-
+ <div class="countries-container">
+        
+        <div class="country-container">
+            {% for i in countries %}
+             <div class="country-card">
+                  <p>{{i.Country}}</p>
+             </div>
+      
+            {% endfor %}
+        </div>
+    </div>
 {% endblock %}
